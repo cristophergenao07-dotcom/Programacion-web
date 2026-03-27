@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Catálogo Tempest</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>✦ TEMPEST</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html">🏠 Inicio</a></li>
+                    <li><a href="productos.html" class="active">📦 Productos</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>© 2026 · Tempest Studio</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+                <h1>📦 Catálogo</h1>
+            </header>
+
+            <div class="product-header">
+                <h1>📋 Listado de Productos</h1>
+                <p>Descubre nuestra colección exclusiva de 8 productos de alta calidad. Innovación, diseño y rendimiento.</p>
+            </div>
+
+            <div class="products-table-container">
+                <h2>⭐ Inventario Premium</h2>
+                <div class="table-responsive">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre del Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio (USD)</th>
+                                <th>Stock</th>
+                                <th>Disponibilidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>P-1001</td>
+                                <td>Laptop Gamer Nova</td>
+                                <td>Computación</td>
+                                <td>$1,299.99</td>
+                                <td>15</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1002</td>
+                                <td>Smartphone Pixel 8</td>
+                                <td>Telefonía</td>
+                                <td>$899.00</td>
+                                <td>32</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1003</td>
+                                <td>Audífonos Bluetooth Elite</td>
+                                <td>Audio</td>
+                                <td>$149.50</td>
+                                <td>78</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1004</td>
+                                <td>Monitor Curvo 34"</td>
+                                <td>Monitores</td>
+                                <td>$489.99</td>
+                                <td>9</td>
+                                <td><span class="badge-stock badge-low">Stock bajo</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1005</td>
+                                <td>Teclado Mecánico RGB</td>
+                                <td>Periféricos</td>
+                                <td>$89.99</td>
+                                <td>53</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1006</td>
+                                <td>Mouse Ultraligero</td>
+                                <td>Periféricos</td>
+                                <td>$49.99</td>
+                                <td>112</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1007</td>
+                                <td>Tablet Creativa Pro</td>
+                                <td>Tablets</td>
+                                <td>$379.00</td>
+                                <td>24</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>P-1008</td>
+                                <td>Disco SSD Externo 2TB</td>
+                                <td>Almacenamiento</td>
+                                <td>$159.99</td>
+                                <td>41</td>
+                                <td><span class="badge-stock">En stock</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 24px; font-size: 0.85rem; color: #64748b; text-align: center;">✨ 8 productos premium con información actualizada</p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #fef3c7, #fed7aa); border-radius: 20px; padding: 20px; text-align: center; font-weight: 500; color: #92400e;">
+                Pagina hecha con mucho amor :D
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('visible');
+        }
+        
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.sidebar').classList.remove('visible');
+                }
+            });
+        });
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.querySelector('.sidebar')?.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>

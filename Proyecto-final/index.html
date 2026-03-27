@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Moderno | Tempest</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Estilos adicionales para asegurar que se vea moderno */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>✦ TEMPEST</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html" class="active">🏠 Inicio</a></li>
+                    <li><a href="productos.html">📦 Productos</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>© 2026 · Tempest Studio</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+                <h1>✨ Dashboard</h1>
+            </header>
+
+            <section class="welcome-section">
+                <h2>🚀 Bienvenido a tu espacio digital</h2>
+                <p>Explora datos en tiempo real, visualiza métricas clave y descubre contenido exclusivo. Una experiencia fluida, moderna y totalmente adaptable a todos los dispositivos.</p>
+            </section>
+
+            <section class="table-section">
+                <h2>📊 Rendimiento de ventas</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Ventas (USD)</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>101</td><td>Laptop UltraBook</td><td>Tecnología</td><td>$12,450</td><td>24</td></tr>
+                            <tr><td>102</td><td>Smartphone X12</td><td>Tecnología</td><td>$9,870</td><td>45</td></tr>
+                            <tr><td>103</td><td>Auriculares Pro</td><td>Accesorios</td><td>$3,200</td><td>112</td></tr>
+                            <tr><td>104</td><td>Monitor 4K 27"</td><td>Tecnología</td><td>$5,540</td><td>18</td></tr>
+                            <tr><td>105</td><td>Teclado Mecánico</td><td>Periféricos</td><td>$2,150</td><td>67</td></tr>
+                            <tr><td>106</td><td>Mouse Inalámbrico</td><td>Periféricos</td><td>$980</td><td>203</td></tr>
+                            <tr><td>107</td><td>Tablet Sketch</td><td>Creativo</td><td>$4,765</td><td>31</td></tr>
+                            <tr><td>108</td><td>Disco SSD 1TB</td><td>Almacenamiento</td><td>$6,320</td><td>56</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="gallery-section">
+                <h2>🖼️ Galería visual</h2>
+                <div class="images-container">
+                    <div class="image-card">
+                        <img src="img/imagen1.jpg" alt="Paisaje" onerror="this.src='https://picsum.photos/id/104/400/280'; this.onerror=null;">
+                        <p>🌄 Naturaleza serena</p>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/imagen2.jpg" alt="Ciudad" onerror="this.src='https://picsum.photos/id/96/400/280'; this.onerror=null;">
+                        <p>🏙️ Vida urbana</p>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/imagen3.jpg" alt="Oficina" onerror="this.src='https://picsum.photos/id/20/400/280'; this.onerror=null;">
+                        <p>💡 Creatividad</p>
+                    </div>
+                </div>
+                <p class="image-note">Si el que ve esto quiere cambiar las imagenes que las cambie de la carpeta img con el mismo nombre </p>
+                <p class="image-note">PD: el nombre del studio es un nombre q tengo guardado desde hace tiempo </p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('visible');
+        }
+        
+        // Cerrar menú al hacer clic en enlaces en móvil
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.sidebar').classList.remove('visible');
+                }
+            });
+        });
+        
+        // Ajustar al redimensionar
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.querySelector('.sidebar').classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
